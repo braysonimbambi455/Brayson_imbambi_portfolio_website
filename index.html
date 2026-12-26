@@ -751,6 +751,29 @@
     footer a { color: #9ca3af; margin: 0 0.5rem; transition: color 0.3s ease; }
     footer a:hover { color: white; }
 
+    /* ============ FLOATING WHATSAPP BUTTON ============ */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 999;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .whatsapp-float:hover {
+      color: white;
+      transform: scale(1.06);
+    }
+
     /* ============ RESPONSIVE: MOBILE FIRST ============ */
     @media (max-width: 768px) {
       nav {
@@ -818,6 +841,26 @@
       .project-image { height: 180px; }
       #hero h1 { font-size: 2rem; }
       .hero-buttons { flex-direction: column; align-items: center; }
+
+      /* Balanced equal-width hero buttons on mobile */
+      #hero .cta-btn,
+      #hero .cta-btn-secondary {
+        width: 100%;
+        max-width: 240px;
+        min-width: 220px;
+        padding: 0.65rem 1.8rem;
+        font-size: 1rem;
+        text-align: center;
+      }
+
+      /* Slightly shrink floating WhatsApp button on mobile */
+      .whatsapp-float {
+        width: 52px;
+        height: 52px;
+        bottom: 16px;
+        right: 16px;
+        font-size: 1.6rem;
+      }
     }
     @media (max-width: 480px) {
       .project-image { height: 170px; }
@@ -1593,9 +1636,7 @@
 
 <!-- ============ FLOATING WHATSAPP BUTTON ============ -->
 <a href="https://wa.me/254793814747" target="_blank" rel="noopener noreferrer"
-   style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white;
-          border-radius: 50%; width: 60px; height: 60px; display: flex; justify-content: center;
-          align-items: center; font-size: 2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 999;"
+   class="whatsapp-float"
    aria-label="Contact Brayson on WhatsApp">
   <i class="fab fa-whatsapp"></i>
 </a>
