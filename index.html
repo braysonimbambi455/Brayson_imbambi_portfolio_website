@@ -55,7 +55,21 @@
       --light-color: #f9fafb;
       --dark-color: #111827;
       --text-color: #374151;
-      --accent-color: #0d9488;
+
+      /* Contrast-safe tokens (WCAG 2.1 AA verified) */
+      --accent-color: #0f766e;        /* links + focus rings — 5.49:1 on white */
+      --btn-accent: #0f766e;          /* hover bg behind white text — 5.49:1 */
+      --heading-color: #b45309;       /* headings / titles — 4.83:1 on #f9fafb */
+      --nav-link-color: #b45309;      /* nav links + logo — 5.05:1 on white */
+      --skill-text: #b45309;          /* skill chips — 4.83:1 on #f9fafb */
+      --tag-text: #b45309;            /* project tags — 4.83:1 on #f9fafb */
+      --cert-date-text: #92400e;      /* cert date — 6.38:1 on #fef3c7 */
+
+      /* Hero gradient (darkened so white text passes 4.5:1 at lightest point) */
+      --hero-start: #92400e;
+      --hero-end: #b45309;
+      --hero-text: #ffffff;
+
       --font-heading: 'Poppins', sans-serif;
       --font-body: 'Open Sans', sans-serif;
 
@@ -75,10 +89,9 @@
       --text-cert-issuer: #4b5563;
       --shadow-color: rgba(0,0,0,0.08);
       --shadow-hover: rgba(0,0,0,0.15);
-      --border-color: #d1d5db;
+      --border-color: #6b7280;        /* form borders — 4.77:1 on white */
       --project-image-bg: #f8fafc;
       --project-image-pattern: #e2e8f0;
-      --hero-text: #fef3c7;
       --input-bg: white;
       --input-text: #374151;
     }
@@ -100,12 +113,21 @@
       --text-cert-issuer: #94a3b8;
       --shadow-color: rgba(0,0,0,0.3);
       --shadow-hover: rgba(0,0,0,0.5);
-      --border-color: #475569;
+      --border-color: #94a3b8;        /* form borders — 5.7:1 on #1e293b */
       --project-image-bg: #1e293b;
       --project-image-pattern: #334155;
-      --hero-text: #fcd34d;
       --input-bg: #1e293b;
       --input-text: #e2e8f0;
+
+      /* Dark-mode contrast tokens */
+      --accent-color: #2dd4bf;        /* links + focus rings — 7.9:1+ on dark surfaces */
+      --btn-accent: #0f766e;          /* hover bg behind white text — 5.49:1 */
+      --heading-color: #fbbf24;       /* headings / titles — 8.7:1 on #1e293b */
+      --nav-link-color: #fbbf24;      /* nav links + logo — 8.7:1 on #1e293b */
+      --skill-text: #fbbf24;          /* skill chips — 7.1:1 on #2d3748 */
+      --tag-text: #fbbf24;            /* project tags — 7.1:1 on #2d3748 */
+      --cert-date-text: #fbbf24;      /* cert date — 5.4:1 on #78350f */
+      --hero-text: #ffffff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -121,6 +143,17 @@
     a:hover { color: var(--accent-color); }
 
     .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+
+    /* ============ GLOBAL FOCUS INDICATORS (WCAG 2.4.7 / 2.4.11) ============ */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--accent-color);
+      outline-offset: 2px;
+    }
 
     /* ============ HEADER - MENUS & DARK MODE MOVED TO RIGHT ============ */
     header {
@@ -144,7 +177,7 @@
       font-family: var(--font-heading);
       font-weight: 700;
       font-size: 1.5rem;
-      color: var(--primary-color);
+      color: var(--nav-link-color);
       flex-shrink: 0;
     }
     .nav-links {
@@ -156,6 +189,7 @@
       flex: 1 1 auto;
     }
     .nav-links a {
+      color: var(--nav-link-color);
       font-weight: 600;
       font-size: 1rem;
       padding: 0.3rem 0.5rem;
@@ -168,13 +202,14 @@
     }
 
     /* ============ DARK MODE TOGGLE — ICON-ONLY BUTTON WITH TOOLTIP ============ */
+    /* Touch target: 44x44 px at every breakpoint (WCAG 2.2 SC 2.5.8) */
     .theme-toggle {
       position: relative;
       background: transparent;
       border: 2px solid var(--primary-color);
       border-radius: 9999px;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       padding: 0;
       line-height: 0;
       cursor: pointer;
@@ -203,8 +238,8 @@
 
     /* Icon sizing + swap between moon (light mode) and sun (dark mode) */
     .theme-toggle .theme-icon {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       display: block;
       transition: transform 0.35s ease, opacity 0.25s ease;
     }
@@ -250,12 +285,12 @@
       pointer-events: none;
       z-index: 1000;
     }
-    /* Little arrow that points up at the button */
+    /* Little arrow that points up at the button (centered on the 44px button) */
     .theme-toggle::before {
       content: "";
       position: absolute;
       top: calc(100% + 2px);
-      right: 15px;
+      right: 17px;
       border: 5px solid transparent;
       border-bottom-color: var(--dark-color);
       opacity: 0;
@@ -282,7 +317,7 @@
 
     /* ============ HERO ============ */
     #hero {
-      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
       color: white;
       padding: 5rem 1rem 6rem;
       text-align: center;
@@ -321,9 +356,9 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
     #hero .cta-btn:hover {
-      background-color: var(--accent-color);
+      background-color: var(--btn-accent);
       color: white;
-      box-shadow: 0 6px 10px rgba(13,148,136,0.5);
+      box-shadow: 0 6px 10px rgba(15,118,110,0.5);
     }
     #hero .cta-btn-secondary {
       background-color: transparent;
@@ -359,7 +394,7 @@
       font-family: var(--font-heading);
       font-size: 2rem;
       margin-bottom: 1rem;
-      color: var(--primary-color);
+      color: var(--heading-color);
     }
     #about p { font-size: 1.125rem; margin-bottom: 1.25rem; }
     #about .skills { display: flex; flex-wrap: wrap; gap: 0.8rem; }
@@ -368,12 +403,12 @@
       padding: 0.6rem 1rem;
       border-radius: 20px;
       font-weight: 600;
-      color: #b45309;
+      color: var(--skill-text);
       box-shadow: 0 2px 4px rgba(217,119,6,0.3);
       transition: background-color 0.3s ease, color 0.3s ease;
     }
-    #about .skill:hover { background-color: var(--secondary-color); color: white; cursor: default; }
-    #about .skills-title { flex-basis: 100%; margin-bottom: 0.5rem; color: var(--primary-color); }
+    #about .skill:hover { background-color: var(--btn-accent); color: white; cursor: default; }
+    #about .skills-title { flex-basis: 100%; margin-bottom: 0.5rem; color: var(--heading-color); }
 
     /* ============ PORTFOLIO ============ */
     #portfolio { background-color: var(--bg-portfolio); padding: 4rem 1rem 5rem; transition: background-color 0.3s ease; }
@@ -381,7 +416,7 @@
       font-family: var(--font-heading);
       font-size: 2rem;
       margin-bottom: 2rem;
-      color: var(--primary-color);
+      color: var(--heading-color);
       text-align: center;
     }
     #portfolio-grid {
@@ -424,7 +459,7 @@
       font-family: var(--font-heading);
       font-size: 1.25rem;
       margin-bottom: 0.5rem;
-      color: #b45309;
+      color: var(--heading-color);
       line-height: 1.3;
     }
     .project-description {
@@ -444,12 +479,12 @@
     }
     .project-tag {
       background-color: var(--bg-skill);
-      color: var(--primary-color);
+      color: var(--tag-text);
       font-size: 0.7rem;
       font-weight: 600;
       padding: 0.25rem 0.75rem;
       border-radius: 20px;
-      border: 1px solid var(--primary-color);
+      border: 1px solid var(--tag-text);
       transition: all 0.3s ease;
       letter-spacing: 0.3px;
       text-transform: uppercase;
@@ -477,7 +512,7 @@
       font-family: var(--font-heading);
       font-size: 2rem;
       margin-bottom: 2rem;
-      color: var(--primary-color);
+      color: var(--heading-color);
       text-align: center;
     }
     .cert-grid {
@@ -503,14 +538,14 @@
     .cert-card h3 {
       font-family: var(--font-heading);
       font-size: 1.25rem;
-      color: var(--secondary-color);
+      color: var(--heading-color);
       margin-bottom: 0.2rem;
     }
     .cert-card .cert-issuer { font-size: 0.95rem; color: var(--text-cert-issuer); margin-bottom: 0.25rem; transition: color 0.3s ease; }
     .cert-card .cert-date {
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--primary-color);
+      color: var(--cert-date-text);
       background: var(--bg-cert-date);
       padding: 0.2rem 1rem;
       border-radius: 20px;
@@ -530,7 +565,7 @@
       transition: background-color 0.3s ease, transform 0.2s ease;
       margin-top: 0.25rem;
     }
-    .cert-card a:hover { background: var(--accent-color); transform: translateY(-2px); }
+    .cert-card a:hover { background: var(--btn-accent); transform: translateY(-2px); }
 
     /* ============ CONTACT ============ */
     #contact { background-color: var(--bg-contact); padding: 4rem 1rem 5rem; transition: background-color 0.3s ease; }
@@ -538,7 +573,7 @@
       font-family: var(--font-heading);
       font-size: 2rem;
       margin-bottom: 1.5rem;
-      color: var(--primary-color);
+      color: var(--heading-color);
       text-align: center;
     }
     #contact .container { max-width: 640px; margin: 0 auto; }
@@ -587,6 +622,12 @@
       border-color: var(--primary-color);
       box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.45);
     }
+    /* Keyboard focus must stay visible — overrides the outline: none above */
+    .form-group input:focus-visible,
+    .form-group textarea:focus-visible {
+      outline: 3px solid var(--accent-color);
+      outline-offset: 2px;
+    }
     .form-group textarea { resize: vertical; min-height: 120px; }
 
     .contact-form button {
@@ -606,7 +647,7 @@
       margin-top: 0.25rem;
     }
     .contact-form button:hover {
-      background-color: var(--accent-color);
+      background-color: var(--btn-accent);
       transform: scale(1.02);
     }
     .contact-form button:active { transform: scale(0.98); }
@@ -677,12 +718,10 @@
         font-size: 0.9rem;
         padding: 0.2rem 0.4rem;
       }
+      /* Theme toggle keeps its 44x44 px touch target on mobile too */
       .theme-toggle {
         margin-left: 0;
-        width: 36px;
-        height: 36px;
       }
-      .theme-toggle .theme-icon { width: 16px; height: 16px; }
       /* Keep the tooltip inside the viewport on narrow screens */
       .theme-toggle::after { right: auto; left: 50%; transform: translate(-50%, -4px); }
       .theme-toggle:hover::after,
@@ -698,8 +737,6 @@
       #hero h1 { font-size: 1.75rem; }
       .nav-links { gap: 0.4rem 0.7rem; }
       .nav-links a { font-size: 0.8rem; padding: 0.15rem 0.3rem; }
-      .theme-toggle { width: 34px; height: 34px; }
-      .theme-toggle .theme-icon { width: 15px; height: 15px; }
       .theme-toggle::after { font-size: 0.7rem; }
     }
   </style>
@@ -855,7 +892,7 @@
       <a href="#certifications" class="nav-link" aria-label="Navigate to Certifications section">Certifications</a>
       <a href="#contact" class="nav-link" aria-label="Navigate to Contact section">Contact</a>
 
-      <!-- Icon-only theme toggle (SVG moon/sun + tooltip) -->
+      <!-- Icon-only theme toggle (SVG moon/sun + tooltip), 44x44 px touch target -->
       <button class="theme-toggle" id="themeToggle" type="button"
               aria-label="Switch to dark mode"
               data-tooltip="Switch to dark mode">
